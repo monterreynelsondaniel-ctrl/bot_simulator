@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Bot WhatsApp</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e5ddd5;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .chat-container {
+      width: 400px;
+      height: 600px;
+      background: #fff;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .chat-header {
+      background: #075e54;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #dcf8c6;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 8px 12px;
+      border-radius: 15px;
+      line-height: 1.3;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: #fff;
+      border-top-left-radius: 0;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #dcf8c6;
+      border-top-right-radius: 0;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+      background: #f0f0f0;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px;
+      border-radius: 20px;
+    }
+
+    .chat-input button {
+      margin-left: 10px;
+      background: #075e54;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 10px;
+      background: #fafafa;
+      border-top: 1px solid #ddd;
+    }
+
+    .quick-replies button {
+      padding: 6px 10px;
+      background: #ededed;
+      border: 1px solid #ccc;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .quick-replies button:hover {
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">🟢 Simulador WhatsApp Bot</div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div class="quick-replies">
+      <button onclick="sendQuick('Hola')">Hola</button>
+      <button onclick="sendQuick('Quiero pedir algo')">Quiero pedir algo</button>
+      <button onclick="sendQuick('Gracias')">Gracias</button>
+    </div>
+    <div class="chat-input">
+      <input id="userInput" type="text" placeholder="Escribe un mensaje..." />
+      <button onclick="handleSend()">➤</button>
+    </div>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chatMessages");
+    const input = document.getElementById("userInput");
+
+    function appendMessage(text, sender) {
+      const div = document.createElement("div");
+      div.classList.add("message", sender);
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    async function sendMessageToServer(text) {
+      const res = await fetch("/webhook", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ from: "tester", text }),
+      });
+      if (!res.ok) {
+        appendMessage("❌ Error al conectar con el servidor Flask.", "bot");
+        return;
+      }
+      const data = await res.json();
+      appendMessage(data.reply || "(sin respuesta del bot)", "bot");
+    }
+
+    function handleSend() {
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage(text, "user");
+      input.value = "";
+      sendMessageToServer(text);
+    }
+
+    function sendQuick(text) {
+      appendMessage(text, "user");
+      sendMessageToServer(text);
+    }
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleSend();
+    });
+  </script>
+</body>
+</html>

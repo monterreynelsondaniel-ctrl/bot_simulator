@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Picker</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-blue-700 text-white p-4 shadow-md">
+    <h1 class="text-2xl font-semibold text-center">Panel de Pickers</h1>
+  </header>
+
+  <!-- Main content -->
+  <main class="flex-1 p-6">
+    <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg p-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4">Pedidos Asignados</h2>
+
+      <!-- Lista de pedidos -->
+      <div class="overflow-x-auto">
+        <table class="min-w-full border border-gray-200 rounded-lg">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="py-2 px-4 border-b text-left">ID Pedido</th>
+              <th class="py-2 px-4 border-b text-left">Cliente</th>
+              <th class="py-2 px-4 border-b text-left">Productos</th>
+              <th class="py-2 px-4 border-b text-left">Estado</th>
+              <th class="py-2 px-4 border-b text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTable">
+            <!-- Los pedidos se cargarán dinámicamente -->
+            <tr>
+              <td class="py-2 px-4 border-b">#1245</td>
+              <td class="py-2 px-4 border-b">Juan Pérez</td>
+              <td class="py-2 px-4 border-b">Arroz, Leche, Pan</td>
+              <td class="py-2 px-4 border-b text-yellow-600 font-medium">En proceso</td>
+              <td class="py-2 px-4 border-b text-center">
+                <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm mr-2">Listo</button>
+                <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">Faltante</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-4 text-center">
+    <p class="text-sm opacity-80">© 2025 Sistema de Logística - Panel de Pickers</p>
+  </footer>
+
+  <!-- JS (opcional para simular cambio de estado) -->
+  <script>
+    document.addEventListener('click', (e) => {
+      if (e.target.textContent === 'Listo') {
+        const row = e.target.closest('tr');
+        row.querySelector('td:nth-child(4)').textContent = 'Listo para despacho';
+        row.querySelector('td:nth-child(4)').className = 'py-2 px-4 border-b text-green-600 font-semibold';
+      }
+      if (e.target.textContent === 'Faltante') {
+        const row = e.target.closest('tr');
+        row.querySelector('td:nth-child(4)').textContent = 'Producto faltante';
+        row.querySelector('td:nth-child(4)').className = 'py-2 px-4 border-b text-red-600 font-semibold';
+      }
+    });
+  </script>
+
+</body>
+</html>

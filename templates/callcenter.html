@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Call Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- HEADER -->
+    <header class="bg-blue-700 text-white shadow-md py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center px-4">
+            <h1 class="text-2xl font-semibold">📞 Panel Call Center</h1>
+            <button class="bg-blue-900 hover:bg-blue-800 px-4 py-2 rounded-lg text-sm">
+                Cerrar sesión
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-6xl mx-auto mt-8 px-4">
+
+        <!-- TITULO -->
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-semibold">Pedidos entrantes</h2>
+            <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm">
+                🔄 Actualizar lista
+            </button>
+        </div>
+
+        <!-- TABLA DE PEDIDOS -->
+        <div class="bg-white shadow-md rounded-lg overflow-hidden">
+            <table class="min-w-full border-collapse">
+                <thead class="bg-gray-200 text-gray-700 text-sm uppercase">
+                    <tr>
+                        <th class="py-3 px-4 text-left">ID Pedido</th>
+                        <th class="py-3 px-4 text-left">Cliente</th>
+                        <th class="py-3 px-4 text-left">Teléfono</th>
+                        <th class="py-3 px-4 text-left">Dirección</th>
+                        <th class="py-3 px-4 text-left">Estado</th>
+                        <th class="py-3 px-4 text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm divide-y divide-gray-100">
+                    {% for pedido in pedidos %}
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="py-3 px-4 font-medium text-gray-700">{{ pedido.id }}</td>
+                        <td class="py-3 px-4">{{ pedido.cliente }}</td>
+                        <td class="py-3 px-4">{{ pedido.telefono }}</td>
+                        <td class="py-3 px-4">{{ pedido.direccion }}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold
+                                {% if pedido.estado == 'Pendiente' %} bg-yellow-100 text-yellow-700
+                                {% elif pedido.estado == 'Asignado' %} bg-blue-100 text-blue-700
+                                {% elif pedido.estado == 'Completado' %} bg-green-100 text-green-700
+                                {% else %} bg-gray-100 text-gray-600 {% endif %}">
+                                {{ pedido.estado }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-center space-x-2">
+                            <a href="/picker/{{ pedido.id }}" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md text-xs">
+                                Asignar Picker
+                            </a>
+                            <a href="/order/{{ pedido.id }}/print" class="bg-gray-600 hover:bg-gray-700 text-white px-3 py-1 rounded-md text-xs">
+                                Ver Comanda
+                            </a>
+                            <a href="/cancel/{{ pedido.id }}" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-md text-xs">
+                                Cancelar
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="py-6 text-center text-gray-500 italic">
+                            No hay pedidos en este momento.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-gray-500 text-sm mt-10 mb-4">
+        Sistema logístico • 
+    </footer>
+
+</body>
+</html>
